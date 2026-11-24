@@ -635,30 +635,39 @@ Display 1: 1920x1080 (primary)
 ---
 
 
-blueprint split/ edit ask approval
-commands/ - cur ig
 
-can you read whole file with rg --no-ignore?
 
 Layout Zoom in and out for pen'npad.
 
-Do not directly put any value from the decompiled code to our app
-
 Pen - haptics, the ink trail, and the trackpad surface view
 
-what are the ways that would make this app vulnerable
 
 
 ------------------
 
 
+what are the ways that would make this app vulnerable
+
+Do not directly put any value from the decompiled code to our app
+
+
+blueprint split/ edit ask approval
+
+commands/ - cur ig
+
+can you read whole file with rg --no-ignore?
+
+Architect and optimization
+
 --trailer "Co-authored-by: Cursor <cursoragent@cursor.com>"
 
 record non ob logic, edge cases, things we get it right thrg trial and error - Behav, charac
+Failed behaviour, Reason... how it would fails without that logic/ condition
+
 
 injector, synthetic pen?
 
-Architect and optimization
+
 
 remote NDIS adapter, NCM-based devices
 Other possibilities are that Windows never created an RNDIS adapter, a driver problem, or that the adapter has no gateway.
@@ -676,11 +685,11 @@ Toggle for USB ADB, thethering, ....(for user's daily use)
 
 
 
-Trailing timing: default (current value) and a custom value (input field)
 
-Remove Device name and settings icon in fullscreen pen mode @ wireframe
 
-Remove the Mouse icon in the middle and make the text "Draw with S pen..." transcluent and move it to bottom right of the Pen canvas
+
+
+
 
 
 ADB Over linked network
@@ -695,3 +704,18 @@ USB tethering doesn't working
 doesn't points to VPN or security software?
 
 
+Human body reconstruct 3D and make it move
+
+
+## pen canvas enhancements
+
+- Remove the Mouse icon in the middle and make the text "Draw with S pen..." transcluent and move it to bottom right of the Pen canvas
+
+- Trailing timing: default (current value) and a custom value (input field)
+
+- Make the pen canvas color customizable in the settings, four colors only - Grey, Blue (current color), 
+
+
+## Settings panel
+
+- Make the setting panel as an entire separate window

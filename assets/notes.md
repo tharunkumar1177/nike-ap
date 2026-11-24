@@ -1,6 +1,6 @@
-I'm working out how S Pen input shows up on the S25 Ultra: the stylus arrives as MotionEvents with a stylus tool type, carrying pressure, tilt, hover, and the side button. I'll need to cover those in the approach and update the plan to match.
+S Pen input - S Ultra: the stylus arrives as MotionEvents with a stylus tool type, carrying pressure, tilt, hover, and the side button. I'll need to cover those in the approach and update the plan to match.
 
-I'm noting that the S25 Ultra and S26 Ultra dropped Bluetooth Air Actions, so the S Pen works only through the touch digitizer and the remote-button route is out. I'm also comparing the original app's pen drawing mode, which likely sends relative mouse input, against a Bluetooth HID pen digitizer with absolute positioning and pressure that Windows Ink can use, and I need to settle that descriptor choice now because re-pairing would otherwise be required.
+S25 Ultra and S26 Ultra dropped Bluetooth Air Actions, so the S Pen works only through the touch digitizer and the remote-button route is out. I'm also comparing the original app's pen drawing mode, which likely sends relative mouse input, against a Bluetooth HID pen digitizer with absolute positioning and pressure that Windows Ink can use, and I need to settle that descriptor choice now because re-pairing would otherwise be required.
 
 I'm laying out the wired route, where a helper would use the Windows Pointer Injection API to feed in pen input with pressure, tilt, and hover so Windows Ink picks it up. I'm also keeping a plain relative pen-as-mouse mode as a fallback, matching the original pen drawing mode, and sorting out how absolute mapping, hover, and the side button would behave.
 
