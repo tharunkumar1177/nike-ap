@@ -51,7 +51,7 @@ All transports consume the same two value types produced by the input layer.
   - `pan`: horizontal scroll in 1/120 notch units. Positive scrolls right.
 - `PenReport(flags, x, y, pressure, tiltX, tiltY, twist)`
   - `flags`: bit 0 in range (hover or contact), bit 1 tip contact, bit 2 barrel (side button), bit 3 eraser contact, bit 4 inverted (eraser hovering).
-  - `x`, `y`: absolute position, 0..32767 across the active tablet area. 0,0 is top left of the area.
+  - `x`, `y`: absolute position, 0..32767 across the computer screen; 0,0 is its top left. The active tablet area maps onto the pen viewport (`pen_view_*`), the whole screen by default, so at zoom above 1 the area covers only a sub-rectangle of this range. Transports and the helper always treat the full range as the full screen.
   - `pressure`: 0..4095, after the pressure curve. Must be 0 when the tip flag is clear.
   - `tiltX`, `tiltY`: degrees, -60..60. Positive `tiltX` leans right; positive `tiltY` leans toward the user.
   - `twist`: degrees, 0..359, clockwise from up.
@@ -140,7 +140,7 @@ Settings are one `SharedPreferences` file named `settings`, owned by `android/ap
 | `haptic_feedback` | boolean | true |
 | `keep_screen_on` | boolean | false |
 
-New keys: `transport` (`bluetooth`/`usb_adb`/`usb_tether`/`wifi_hotspot`, default `bluetooth`), `bt_mode` (`auto`/`classic`/`ble`, default `auto`), `bt_target` (device address), `pen_mode` (`tablet`/`pointer`, default `tablet`), `pen_aspect` (`auto`/`16:9`/`16:10`/`3:2`/`21:9`/`stretch`, default `auto`), `pen_area` (int 50..100, default 100), `pen_pressure` (`soft`/`normal`/`firm`, default `normal`), `pen_side_button` (`barrel`/`eraser`, default `barrel`), `approved_helpers` (string set of hex tokens), `samsung_hint_dismissed` (boolean, default false).
+New keys: `transport` (`bluetooth`/`usb_adb`/`usb_tether`/`wifi_hotspot`, default `bluetooth`), `bt_mode` (`auto`/`classic`/`ble`, default `auto`), `bt_target` (device address), `pen_mode` (`tablet`/`pointer`, default `tablet`), `pen_aspect` (`auto`/`16:9`/`16:10`/`3:2`/`21:9`/`stretch`, default `auto`), `pen_area` (int 50..100, default 100), `pen_pressure` (`soft`/`normal`/`firm`, default `normal`), `pen_side_button` (`barrel`/`eraser`, default `barrel`), `pen_ink_timeout` (`default`/`custom`, default `default`; default means 3 s), `pen_ink_timeout_s` (int 1..60 seconds, default 3; used when `pen_ink_timeout` is `custom`), `pen_canvas_color` (`grey`/`blue`/`green`/`orange`/`red`, default `blue`), `pen_view_zoom` (float 1..8, default 1), `pen_view_x` and `pen_view_y` (float 0..1, default 0.5; center of the pen viewport in normalized screen units, clamped so the 1/zoom square stays on screen), `approved_helpers` (string set of hex tokens), `samsung_hint_dismissed` (boolean, default false).
 
 ### Wired pairing and trust
 

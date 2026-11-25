@@ -1,4 +1,4 @@
-// TrackpadView.kt: transparent touch surface for fingers and the S Pen, hosting the local ink trail.
+// TrackpadView.kt: transparent touch surface for fingers and the S Pen, hosting the local annotations.
 package dev.padlink.ui
 
 import android.annotation.SuppressLint
@@ -11,6 +11,7 @@ import android.view.Surface
 import android.view.SurfaceHolder
 import android.view.SurfaceView
 import dev.padlink.input.StylusInput
+import dev.padlink.settings.PenSettings
 
 /**
  * SurfaceView above the window (translucent) so the ink trail renders with front-buffer latency.
@@ -33,6 +34,23 @@ class TrackpadView(context: Context, inkColor: Int) : SurfaceView(context), Surf
             updateExclusion()
         }
 
+    /** When false, touch and hover events are ignored (pen canvas layout editing). */
+    var inputEnabled: Boolean = true
+
+    /** Color of the local annotations. */
+    var inkColor: Int = inkColor
+        set(value) {
+            field = value
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ink?.inkColor = value
+        }
+
+    /** Idle time after the pen lifts before the annotations clear. */
+    var inkTimeoutMs: Long = PenSettings().inkTimeoutMs
+        set(value) {
+            field = value
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ink?.timeoutMs = value
+        }
+
     private val ink: InkTrail?
     private val edgePx = (EDGE_EXCLUSION_DP * resources.displayMetrics.density).toInt()
 
@@ -44,16 +62,24 @@ class TrackpadView(context: Context, inkColor: Int) : SurfaceView(context), Surf
         ink = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) InkTrail(this, inkColor) else null
     }
 
+    /** Removes every annotation now. */
+    fun clearInk() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ink?.clear()
+    }
+
     /** Routes touch events to the input layer and the ink trail. */
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (!inputEnabled) return false
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ink?.onTouchEvent(event)
         return input?.onTouchEvent(event) ?: false
     }
 
     /** Routes S Pen hover events to the input layer. */
-    override fun onHoverEvent(event: MotionEvent): Boolean =
-        input?.onHoverEvent(event) ?: super.onHoverEvent(event)
+    override fun onHoverEvent(event: MotionEvent): Boolean {
+        if (!inputEnabled) return false
+        return input?.onHoverEvent(event) ?: super.onHoverEvent(event)
+    }
 
     /** Reports the new size and refreshes gesture exclusion. */
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {

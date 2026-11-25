@@ -42,6 +42,7 @@ class MainActivity : ComponentActivity() {
                     viewModel = viewModel,
                     onRequestPermissions = ::requestMissingPermissions,
                     onOpenPenCanvas = { startActivity(Intent(this, PenCanvasActivity::class.java)) },
+                    onOpenSettings = { SettingsActivity.start(this) },
                 )
             }
         }

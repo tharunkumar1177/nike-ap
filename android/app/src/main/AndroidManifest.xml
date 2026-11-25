@@ -38,6 +38,12 @@
         </activity>
 
         <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".PenCanvasActivity"
             android:exported="false"
             android:screenOrientation="sensorLandscape"

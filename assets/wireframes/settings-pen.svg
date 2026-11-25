@@ -1,89 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- assets/wireframes/settings-pen.svg: settings sheet fully expanded on the Pen tab, tablet mode with default values (portrait, light theme). -->
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" font-family="Roboto, 'Segoe UI', Arial, sans-serif">
+<!-- assets/wireframes/settings-pen.svg: settings page on the Pen tab with all content shown (scrolls on device), tablet mode with default values (portrait, light theme). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1177" viewBox="0 0 390 1177" font-family="Roboto, 'Segoe UI', Arial, sans-serif">
   <defs>
     <path id="ic-wifi" d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/>
     <path id="ic-signal" d="M2 22h20V2z"/>
     <path id="ic-battery" d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/>
+    <path id="ic-arrow-back" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+    <path id="ic-remove" d="M19 13H5v-2h14v2z"/>
+    <path id="ic-add" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+    <path id="ic-check" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
   </defs>
 
-  <rect id="background" x="0" y="0" width="390" height="844" fill="#F6F8FB"/>
-  <rect id="scrim" x="0" y="0" width="390" height="844" fill="#000000" fill-opacity="0.32"/>
+  <rect id="background" x="0" y="0" width="390" height="1177" fill="#F6F8FB"/>
 
-  <g id="sheet">
-    <path d="M0 52A28 28 0 0 1 28 24H362A28 28 0 0 1 390 52V844H0Z" fill="#F7F2FA"/>
-    <rect id="drag-handle" x="179" y="46" width="32" height="4" rx="2" fill="#49454F" fill-opacity="0.4"/>
+  <g id="top-app-bar" fill="#1D1B20">
+    <use href="#ic-arrow-back" transform="translate(16 44)"/>
+    <text x="56" y="63.5" font-size="22">Settings</text>
+  </g>
 
-    <g id="tab-row" font-size="14" font-weight="500" text-anchor="middle">
-      <rect x="0" y="72" width="390" height="48" fill="#F6F8FB"/>
-      <rect x="0" y="119" width="390" height="1" fill="#CAC4D0"/>
-      <rect x="97.5" y="118" width="97.5" height="2" fill="#00658F"/>
-      <text x="48.75" y="100.8" fill="#49454F">Mouse</text>
-      <text x="146.25" y="100.8" fill="#00658F">Pen</text>
-      <text x="243.75" y="100.8" fill="#49454F">Connection</text>
-      <text x="341.25" y="100.8" fill="#49454F">Display</text>
+  <g id="tab-row" font-size="14" font-weight="500" text-anchor="middle">
+    <rect x="0" y="135" width="390" height="1" fill="#CAC4D0"/>
+    <path d="M133.75 136A3 3 0 0 1 136.75 133H155.75A3 3 0 0 1 158.75 136Z" fill="#00658F"/>
+    <text x="48.75" y="116.8" fill="#49454F">Mouse</text>
+    <text x="146.25" y="116.8" fill="#00658F">Pen</text>
+    <text x="243.75" y="116.8" fill="#49454F">Connection</text>
+    <text x="341.25" y="116.8" fill="#49454F">Display</text>
+  </g>
+
+  <g id="content" fill="#1D1B20">
+    <g id="group-annotations">
+      <text x="32" y="166.8" font-size="14" font-weight="500" fill="#00658F">Annotations</text>
+      <rect x="16" y="180" width="358" height="255" rx="20" fill="#FFFFFF"/>
+
+      <g id="annotation-timeout">
+        <text x="32" y="211.5" font-size="16">Annotation timeout</text>
+        <g font-size="14" fill="#49454F">
+          <text x="32" y="234.8">Strokes stay on the canvas and clear together</text>
+          <text x="32" y="254.8">this long after the S Pen last lifts.</text>
+        </g>
+        <path d="M52 272H195V312H52A20 20 0 0 1 52 272Z" fill="#CFE5FF"/>
+        <rect x="32.5" y="272.5" width="325" height="39" rx="19.5" fill="none" stroke="#79747E"/>
+        <rect x="194.5" y="272" width="1" height="40" fill="#79747E"/>
+        <g font-size="14" font-weight="500" text-anchor="middle">
+          <text x="113.5" y="296.8" fill="#001E2E">Default (3 s)</text>
+          <text x="276.5" y="296.8" fill="#1D1B20">Custom</text>
+        </g>
+      </g>
+
+      <rect x="32" y="326" width="326" height="1" fill="#CAC4D0" fill-opacity="0.6"/>
+
+      <g id="canvas-color">
+        <text x="32" y="358.5" font-size="16">Canvas color</text>
+        <text x="358" y="357.8" font-size="14" fill="#49454F" text-anchor="end">Blue</text>
+        <circle cx="54" cy="399" r="21.5" fill="#3A4550" stroke="#E0E6EC" stroke-opacity="0.4"/>
+        <circle cx="124.5" cy="399" r="20.5" fill="#004B70" stroke="#00658F" stroke-width="3"/>
+        <use href="#ic-check" transform="translate(112.5 387)" fill="#CFE5FF"/>
+        <circle cx="195" cy="399" r="21.5" fill="#1F5C45" stroke="#CDEFDF" stroke-opacity="0.4"/>
+        <circle cx="265.5" cy="399" r="21.5" fill="#7A3E12" stroke="#FFDCC2" stroke-opacity="0.4"/>
+        <circle cx="336" cy="399" r="21.5" fill="#7A2430" stroke="#FFD9DC" stroke-opacity="0.4"/>
+      </g>
     </g>
 
-    <g id="content" fill="#1D1B20">
+    <g id="group-s-pen">
+      <text x="32" y="469.8" font-size="14" font-weight="500" fill="#00658F">S Pen</text>
+      <rect x="16" y="483" width="358" height="654" rx="20" fill="#FFFFFF"/>
+
       <g id="pen-mode">
-        <text x="20" y="149.5" font-size="16">S Pen mode</text>
+        <text x="32" y="514.5" font-size="16">S Pen mode</text>
+        <g font-size="14" fill="#49454F">
+          <text x="32" y="537.8">The screen maps to the computer screen like a</text>
+          <text x="32" y="557.8">drawing tablet, with hover, pressure, and the</text>
+          <text x="32" y="577.8">side button.</text>
+        </g>
+        <path d="M52 595H195V635H52A20 20 0 0 1 52 595Z" fill="#CFE5FF"/>
+        <rect x="32.5" y="595.5" width="325" height="39" rx="19.5" fill="none" stroke="#79747E"/>
+        <rect x="194.5" y="595" width="1" height="40" fill="#79747E"/>
         <g font-size="14" font-weight="500" text-anchor="middle">
-          <rect x="20" y="168" width="72" height="32" rx="8" fill="#E8DEF8"/>
-          <text x="56" y="188.8" fill="#1D192B">Tablet</text>
-          <rect x="100.5" y="168.5" width="76" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="138.5" y="188.8" fill="#49454F">Pointer</text>
+          <text x="113.5" y="619.8" fill="#001E2E">Tablet</text>
+          <text x="276.5" y="619.8" fill="#1D1B20">Pointer</text>
         </g>
       </g>
 
-      <g id="pen-mode-help" font-size="12">
-        <text x="20" y="230.1">The screen maps to the computer screen like a drawing</text>
-        <text x="20" y="246.1">tablet, with hover, pressure, and the side button.</text>
-      </g>
+      <rect x="32" y="649" width="326" height="1" fill="#CAC4D0" fill-opacity="0.6"/>
 
       <g id="tablet-shape">
-        <text x="20" y="277.5" font-size="16">Tablet shape</text>
+        <text x="32" y="681.5" font-size="16">Tablet shape</text>
         <g font-size="14" font-weight="500" text-anchor="middle">
-          <rect x="20" y="296" width="62" height="32" rx="8" fill="#E8DEF8"/>
-          <text x="51" y="316.8" fill="#1D192B">Auto</text>
-          <rect x="90.5" y="296.5" width="60" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="120.5" y="316.8" fill="#49454F">16:9</text>
-          <rect x="159.5" y="296.5" width="72" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="195.5" y="316.8" fill="#49454F">16:10</text>
-          <rect x="240.5" y="296.5" width="51" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="266" y="316.8" fill="#49454F">3:2</text>
-          <rect x="300.5" y="296.5" width="60" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="330.5" y="316.8" fill="#49454F">21:9</text>
-          <rect x="20.5" y="344.5" width="77" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="59" y="364.8" fill="#49454F">Stretch</text>
+          <rect x="32" y="708" width="62" height="32" rx="8" fill="#CFE5FF"/>
+          <text x="63" y="728.8" fill="#001E2E">Auto</text>
+          <rect x="102.5" y="708.5" width="64" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
+          <text x="134.5" y="728.8" fill="#49454F">16:9</text>
+          <rect x="175.5" y="708.5" width="72" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
+          <text x="211.5" y="728.8" fill="#49454F">16:10</text>
+          <rect x="256.5" y="708.5" width="56" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
+          <text x="284.5" y="728.8" fill="#49454F">3:2</text>
+          <rect x="32.5" y="756.5" width="64" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
+          <text x="64.5" y="776.8" fill="#49454F">21:9</text>
+          <rect x="105.5" y="756.5" width="80" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
+          <text x="145.5" y="776.8" fill="#49454F">Stretch</text>
         </g>
       </g>
+
+      <rect x="32" y="810" width="326" height="1" fill="#CAC4D0" fill-opacity="0.6"/>
 
       <g id="tablet-area">
-        <text x="20" y="411.5" font-size="16">Tablet area (%)</text>
-        <text x="370" y="408.8" font-size="14" text-anchor="end">100</text>
-        <path d="M28 434H358A2 2 0 0 1 360 436V448A2 2 0 0 1 358 450H28A8 8 0 0 1 20 442A8 8 0 0 1 28 434Z" fill="#00658F"/>
-        <rect x="366" y="420" width="4" height="44" rx="2" fill="#00658F"/>
-      </g>
-
-      <g id="pressure">
-        <text x="20" y="493.5" font-size="16">Pressure</text>
-        <g font-size="14" font-weight="500" text-anchor="middle">
-          <rect x="20.5" y="512.5" width="57" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="49" y="532.8" fill="#49454F">Soft</text>
-          <rect x="86" y="512" width="78" height="32" rx="8" fill="#E8DEF8"/>
-          <text x="125" y="532.8" fill="#1D192B">Normal</text>
-          <rect x="172.5" y="512.5" width="59" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="202" y="532.8" fill="#49454F">Firm</text>
+        <text x="32" y="842.5" font-size="16">Tablet area</text>
+        <rect x="302" y="825" width="56" height="24" rx="8" fill="#CFE5FF"/>
+        <text x="330" y="841.8" font-size="14" font-weight="500" fill="#001E2E" text-anchor="middle">100%</text>
+        <use href="#ic-remove" transform="translate(44 861)"/>
+        <rect x="93" y="870" width="204" height="6" rx="3" fill="#00658F"/>
+        <circle cx="297" cy="873" r="13" fill="#FFFFFF"/>
+        <circle cx="297" cy="873" r="9" fill="#00658F"/>
+        <use href="#ic-add" transform="translate(322 861)" fill-opacity="0.38"/>
+        <g font-size="12" fill="#49454F">
+          <text x="80" y="909.1">50%</text>
+          <text x="310" y="909.1" text-anchor="end">Full screen</text>
         </g>
       </g>
 
-      <g id="side-button">
-        <text x="20" y="579.5" font-size="16">Side button</text>
+      <rect x="32" y="927" width="326" height="1" fill="#CAC4D0" fill-opacity="0.6"/>
+
+      <g id="pressure">
+        <text x="32" y="959.5" font-size="16">Pressure</text>
+        <rect x="140.67" y="978" width="108.66" height="40" fill="#CFE5FF"/>
+        <rect x="32.5" y="978.5" width="325" height="39" rx="19.5" fill="none" stroke="#79747E"/>
+        <rect x="140.17" y="978" width="1" height="40" fill="#79747E"/>
+        <rect x="248.83" y="978" width="1" height="40" fill="#79747E"/>
         <g font-size="14" font-weight="500" text-anchor="middle">
-          <rect x="20" y="598" width="114" height="32" rx="8" fill="#E8DEF8"/>
-          <text x="77" y="618.8" fill="#1D192B">Barrel button</text>
-          <rect x="142.5" y="598.5" width="71" height="31" rx="7.5" fill="none" stroke="#CAC4D0"/>
-          <text x="178" y="618.8" fill="#49454F">Eraser</text>
+          <text x="86.33" y="1002.8" fill="#1D1B20">Soft</text>
+          <text x="195" y="1002.8" fill="#001E2E">Normal</text>
+          <text x="303.67" y="1002.8" fill="#1D1B20">Firm</text>
+        </g>
+      </g>
+
+      <rect x="32" y="1032" width="326" height="1" fill="#CAC4D0" fill-opacity="0.6"/>
+
+      <g id="side-button">
+        <text x="32" y="1064.5" font-size="16">Side button</text>
+        <path d="M52 1083H195V1123H52A20 20 0 0 1 52 1083Z" fill="#CFE5FF"/>
+        <rect x="32.5" y="1083.5" width="325" height="39" rx="19.5" fill="none" stroke="#79747E"/>
+        <rect x="194.5" y="1083" width="1" height="40" fill="#79747E"/>
+        <g font-size="14" font-weight="500" text-anchor="middle">
+          <text x="113.5" y="1107.8" fill="#001E2E">Barrel button</text>
+          <text x="276.5" y="1107.8" fill="#1D1B20">Eraser</text>
         </g>
       </g>
     </g>
@@ -97,6 +156,6 @@
   </g>
 
   <g id="nav-bar">
-    <rect x="141" y="830" width="108" height="4" rx="2" fill="#1D1B20"/>
+    <rect x="141" y="1163" width="108" height="4" rx="2" fill="#1D1B20"/>
   </g>
 </svg>

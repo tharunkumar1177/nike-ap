@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,11 +50,14 @@ import androidx.compose.ui.viewinterop.AndroidView
 import dev.padlink.R
 import dev.padlink.input.TabletMapping
 import dev.padlink.settings.MouseButtonId
+import dev.padlink.settings.PenSettings
 import dev.padlink.ui.theme.PadColors
 
 /**
- * Blue touch surface. Compose draws the glyph and, when [showTabletArea] is set, the pen tablet frame
+ * Touch surface. Compose draws the hint and, when [showTabletArea] is set, the pen tablet frame
  * for [tabletAspect] (null stretches); a transparent [TrackpadView] on top takes all input.
+ * [cornerHint] shows only a faint hint in the bottom-right corner instead of the centered glyph.
+ * [overlay] sits above the view in touch order, so it receives touches first.
  */
 @Composable
 fun TrackpadSurface(
@@ -64,11 +68,18 @@ fun TrackpadSurface(
     tabletAreaPercent: Int,
     excludeAllGestures: Boolean,
     modifier: Modifier = Modifier,
+    cornerHint: Boolean = false,
+    surfaceColor: Color = PadColors.Trackpad,
+    contentColor: Color = PadColors.OnTrackpad,
+    inkTimeoutMs: Long = PenSettings().inkTimeoutMs,
+    inputEnabled: Boolean = true,
+    onViewReady: (TrackpadView) -> Unit = {},
+    overlay: @Composable BoxScope.() -> Unit = {},
 ) {
     Box(
         modifier
             .clip(RoundedCornerShape(18.dp))
-            .background(PadColors.Trackpad),
+            .background(surfaceColor),
     ) {
         if (showTabletArea) {
             Canvas(Modifier.fillMaxSize()) {
@@ -78,33 +89,57 @@ fun TrackpadSurface(
                 drawRect(PadColors.Letterbox, Offset(0f, area.top), Size(area.left, area.height))
                 drawRect(PadColors.Letterbox, Offset(area.right, area.top), Size(size.width - area.right, area.height))
                 drawRect(
-                    PadColors.OnTrackpad.copy(alpha = 0.5f),
+                    contentColor.copy(alpha = 0.5f),
                     Offset(area.left, area.top),
                     Size(area.width, area.height),
                     style = Stroke(width = 1.dp.toPx()),
                 )
             }
         }
-        Column(
-            Modifier.align(Alignment.Center).padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Icon(Icons.Outlined.Mouse, contentDescription = null, tint = PadColors.OnTrackpad, modifier = Modifier.size(44.dp))
-            Spacer(Modifier.height(8.dp))
+        if (cornerHint) {
             Text(
                 hint,
-                color = PadColors.OnTrackpad,
+                color = contentColor.copy(alpha = CORNER_HINT_ALPHA),
                 style = MaterialTheme.typography.bodySmall,
-                textAlign = TextAlign.Center,
+                textAlign = TextAlign.End,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(16.dp),
             )
+        } else {
+            Column(
+                Modifier.align(Alignment.Center).padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Icon(Icons.Outlined.Mouse, contentDescription = null, tint = contentColor, modifier = Modifier.size(44.dp))
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    hint,
+                    color = contentColor,
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
         AndroidView(
-            factory = { ctx -> TrackpadView(ctx, PadColors.OnTrackpad.toArgb()).also(session::attach) },
-            update = { it.excludeAllGestures = excludeAllGestures },
+            factory = { ctx ->
+                TrackpadView(ctx, contentColor.toArgb()).also {
+                    session.attach(it)
+                    onViewReady(it)
+                }
+            },
+            update = {
+                it.excludeAllGestures = excludeAllGestures
+                it.inputEnabled = inputEnabled
+                it.inkColor = contentColor.toArgb()
+                it.inkTimeoutMs = inkTimeoutMs
+            },
             modifier = Modifier.fillMaxSize(),
         )
+        overlay()
     }
 }
+
+/** Alpha of the corner hint so it never competes with strokes. */
+private const val CORNER_HINT_ALPHA = 0.45f
 
 /** Vertical scroll strip: arrows scroll one notch, dragging scrolls continuously. */
 @Composable

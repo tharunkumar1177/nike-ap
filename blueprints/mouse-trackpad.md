@@ -1,16 +1,16 @@
-<!-- blueprints/mouse-trackpad.md: finger trackpad, gestures, pointer math, Mouse screen, and settings sheet. -->
+<!-- blueprints/mouse-trackpad.md: finger trackpad, gestures, pointer math, Mouse screen, and settings page. -->
 
 # Mouse trackpad
 
 ## Outcome or responsibility
 
-The phone screen acts as a laptop-style trackpad: one finger moves the pointer, taps click, two fingers scroll, and on-screen buttons press and hold. The Mouse screen layout follows the original app's screenshots (see the [Mouse screen](../assets/wireframes/main-connected.svg) and the settings sheet's [Mouse](../assets/wireframes/settings-mouse.svg), [Pen](../assets/wireframes/settings-pen.svg), [Connection](../assets/wireframes/settings-connection.svg), and [Display](../assets/wireframes/settings-display.svg) tab wireframes).
+The phone screen acts as a laptop-style trackpad: one finger moves the pointer, taps click, two fingers scroll, and on-screen buttons press and hold. The Mouse screen layout follows the original app's screenshots (see the [Mouse screen](../assets/wireframes/main-connected.svg) and the settings page's [Mouse](../assets/wireframes/settings-mouse.svg), [Pen](../assets/wireframes/settings-pen.svg), [Connection](../assets/wireframes/settings-connection.svg), and [Display](../assets/wireframes/settings-display.svg) tab wireframes).
 
 ## Current verified status
 
 **Status:** Partial
 
-Gestures, pointer and scroll math, click timing, the Mouse screen, scroll strip, buttons, settings sheet, and haptics are implemented. The unit tests listed below pass in CI. On-device acceptance with a Windows host has not been recorded yet.
+Gestures, pointer and scroll math, click timing, the Mouse screen, scroll strip, buttons, settings page, and haptics are implemented. The settings page has not been checked on a device yet. The unit tests listed below pass in CI. On-device acceptance with a Windows host has not been recorded yet.
 
 ## Architecture dependencies
 
@@ -33,6 +33,11 @@ Gestures, pointer and scroll math, click timing, the Mouse screen, scroll strip,
 - **Gesture constants**: tap timeout 200 ms, double-tap window 300 ms, touch slop 8 dp, two-finger tap timeout 250 ms.
 - **Scroll math**: 40 dp of finger travel equals one notch at speed 50, scaled by `2^((speed-50)/25)`; fractional notches carry.
 - **Haptics**: a short tick on every click and button press when `haptic_feedback` is on.
+- **Settings page** (`SettingsActivity`, `SettingsScreen`): a separate full-screen window opened from the Mouse screen's settings action; the app bar back arrow and system back close it. A top app bar and four tabs (Mouse, Pen, Connection, Display) sit above a scrolling column of titled, rounded groups. Settings write through `SettingsStore` immediately, so the Mouse screen and pen canvas pick changes up when they resume.
+  - Switch rows toggle from anywhere on the row and carry a one-line explanation.
+  - Up to three single-choice options render as a full-width segmented row; more options (tablet shape) wrap as chips. Multi-choice sets (scroll bar side, button position, visible buttons) are multi-select segmented rows and may be left empty.
+  - Sliders follow the finger without snapping and save once on release, so dragging never writes to storage mid-gesture. A value pill shows the live value, minus and plus buttons step by 5, end labels name the extremes, and a dot marks the default (speed sliders only).
+  - Forgetting approved computers confirms with a snackbar.
 
 ## Related blueprints
 
@@ -47,7 +52,8 @@ None
 ## Relevant implementation and tests
 
 - `android/app/src/main/kotlin/dev/padlink/input/GestureEngine.kt`, `PointerAccel.kt`, `MouseController.kt`, `Scheduler.kt`
-- `android/app/src/main/kotlin/dev/padlink/ui/MouseScreen.kt` (header, transport picker, layout), `TrackpadSurface.kt` (trackpad, scroll strip, buttons), `TrackpadView.kt`, `PadSession.kt`, `SettingsSheet.kt`, `ConnectionCards.kt`, `Haptics.kt`, `MainViewModel.kt`
+- `android/app/src/main/kotlin/dev/padlink/ui/MouseScreen.kt` (header, transport picker, layout), `TrackpadSurface.kt` (trackpad, scroll strip, buttons), `TrackpadView.kt`, `PadSession.kt`, `SettingsScreen.kt`, `ConnectionCards.kt`
+- `android/app/src/main/kotlin/dev/padlink/SettingsActivity.kt` (settings window), `Haptics.kt`, `MainViewModel.kt`
 - Tests: `android/app/src/test/kotlin/dev/padlink/input/GestureEngineTest.kt`, `PointerAccelTest.kt`, `MouseControllerTest.kt`
 
 ## Acceptance or verification criteria
@@ -55,6 +61,7 @@ None
 - [x] Unit tests: tap, double-tap drag, two- and three-finger taps, slop rejection, two-finger scroll direction and invert.
 - [x] Unit tests: acceleration curve and remainder carry-over.
 - [ ] On device: pointer, clicks, scroll, and drag work on a Windows host over each transport.
+- [ ] On device: settings open as a full-screen page, back returns to the Mouse screen, sliders drag smoothly and save on release, and the custom timeout field stays visible above the keyboard.
 
 ## Remaining gaps and unknowns
 

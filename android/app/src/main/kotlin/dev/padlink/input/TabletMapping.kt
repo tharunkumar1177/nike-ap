@@ -1,4 +1,4 @@
-// TabletMapping.kt: tablet-area letterboxing, absolute coordinate mapping, pressure curve, and tilt conversion.
+// TabletMapping.kt: tablet-area letterboxing, screen viewport, absolute coordinate mapping, pressure curve, and tilt conversion.
 package dev.padlink.input
 
 import kotlin.math.atan
@@ -15,6 +15,52 @@ data class TabletArea(val left: Float, val top: Float, val width: Float, val hei
 
     /** Bottom edge in view pixels. */
     val bottom: Float get() = top + height
+}
+
+/**
+ * Region of the computer screen the tablet covers, in normalized screen units: a square of side
+ * 1 / [zoom] centered at ([cx], [cy]). Square in normalized units keeps the tablet's aspect mapping.
+ */
+data class PenViewport(val zoom: Float, val cx: Float, val cy: Float) {
+    /** Side of the covered region in normalized screen units. */
+    val size: Float get() = 1f / zoom
+
+    /** Left edge in normalized screen units. */
+    val left: Float get() = cx - size / 2f
+
+    /** Top edge in normalized screen units. */
+    val top: Float get() = cy - size / 2f
+
+    /** Zoom within [MIN_ZOOM]..[MAX_ZOOM] and a center that keeps the region on screen. */
+    fun clamped(): PenViewport {
+        val z = if (zoom.isNaN()) MIN_ZOOM else zoom.coerceIn(MIN_ZOOM, MAX_ZOOM)
+        val half = 0.5f / z
+        val x = if (cx.isNaN()) 0.5f else cx.coerceIn(half, 1f - half)
+        val y = if (cy.isNaN()) 0.5f else cy.coerceIn(half, 1f - half)
+        return PenViewport(z, x, y)
+    }
+
+    /**
+     * Zooms by [factor] about the tablet point ([u], [v]) (0..1 across the tablet area) so the screen point
+     * under it stays put, then pans by ([du], [dv]) tablet fractions; the result is clamped.
+     */
+    fun transformed(factor: Float, u: Float, v: Float, du: Float, dv: Float): PenViewport {
+        val z = (zoom * factor).coerceIn(MIN_ZOOM, MAX_ZOOM)
+        val s = 1f / z
+        val anchorX = left + u * size
+        val anchorY = top + v * size
+        val newLeft = anchorX - u * s - du * s
+        val newTop = anchorY - v * s - dv * s
+        return PenViewport(z, newLeft + s / 2f, newTop + s / 2f).clamped()
+    }
+
+    companion object {
+        const val MIN_ZOOM = 1f
+        const val MAX_ZOOM = 8f
+
+        /** The whole screen. */
+        val FULL = PenViewport(1f, 0.5f, 0.5f)
+    }
 }
 
 /** Pure mapping functions for the S Pen tablet mode. */
@@ -40,12 +86,18 @@ object TabletMapping {
         return TabletArea((viewWidth - w) / 2f, (viewHeight - h) / 2f, w, h)
     }
 
-    /** Maps a view point into 0..[PenReport.MAX_COORD] on both axes, clamping to the area edges. */
-    fun map(x: Float, y: Float, area: TabletArea): Pair<Int, Int> {
+    /**
+     * Maps a view point into 0..[PenReport.MAX_COORD] on both axes, clamping to the area edges, then into
+     * the [viewport] region of the screen (expected already clamped).
+     */
+    fun map(x: Float, y: Float, area: TabletArea, viewport: PenViewport = PenViewport.FULL): Pair<Int, Int> {
         if (area.width <= 0f || area.height <= 0f) return 0 to 0
         val nx = ((x - area.left) / area.width).coerceIn(0f, 1f)
         val ny = ((y - area.top) / area.height).coerceIn(0f, 1f)
-        return (nx * PenReport.MAX_COORD).roundToInt() to (ny * PenReport.MAX_COORD).roundToInt()
+        val sx = viewport.left + nx * viewport.size
+        val sy = viewport.top + ny * viewport.size
+        val max = PenReport.MAX_COORD
+        return (sx * max).roundToInt().coerceIn(0, max) to (sy * max).roundToInt().coerceIn(0, max)
     }
 
     /** Applies the pressure curve to a normalized Android pressure and scales to 0..4095. */

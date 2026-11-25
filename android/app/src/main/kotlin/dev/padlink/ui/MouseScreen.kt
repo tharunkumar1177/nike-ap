@@ -38,7 +38,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -63,13 +62,17 @@ import dev.padlink.transport.bt.BtHost
 /** Mouse screen matching the original layout, with transport selection in the header. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MouseScreen(viewModel: MainViewModel, onRequestPermissions: () -> Unit, onOpenPenCanvas: () -> Unit) {
+fun MouseScreen(
+    viewModel: MainViewModel,
+    onRequestPermissions: () -> Unit,
+    onOpenPenCanvas: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val link by viewModel.link.collectAsStateWithLifecycle()
     val hosts by viewModel.hosts.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val session = remember { PadSession(context, viewModel.router) }
-    var showSettings by rememberSaveable { mutableStateOf(false) }
 
     LaunchedEffect(settings, link.hostSize) { session.apply(settings, link.hostSize) }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { session.release() }
@@ -89,7 +92,7 @@ fun MouseScreen(viewModel: MainViewModel, onRequestPermissions: () -> Unit, onOp
                         IconButton(onClick = onOpenPenCanvas) {
                             Icon(Icons.Outlined.Draw, stringResource(R.string.open_pen_canvas))
                         }
-                        IconButton(onClick = { showSettings = true }) {
+                        IconButton(onClick = onOpenSettings) {
                             Icon(Icons.Outlined.Settings, stringResource(R.string.open_settings))
                         }
                     },
@@ -128,6 +131,7 @@ fun MouseScreen(viewModel: MainViewModel, onRequestPermissions: () -> Unit, onOp
                     tabletAreaPercent = settings.pen.areaPercent,
                     excludeAllGestures = false,
                     modifier = Modifier.weight(1f).fillMaxSize(),
+                    inkTimeoutMs = settings.pen.inkTimeoutMs,
                 )
                 if (m.scrollBarRight) ScrollStrip(session)
             }
@@ -135,9 +139,6 @@ fun MouseScreen(viewModel: MainViewModel, onRequestPermissions: () -> Unit, onOp
         }
     }
 
-    if (showSettings) {
-        SettingsSheet(settings, viewModel.store, onDismiss = { showSettings = false })
-    }
     link.pairing?.let { request -> PairingDialog(request, viewModel::respondToPairing) }
 }
 

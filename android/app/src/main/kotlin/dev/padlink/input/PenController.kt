@@ -76,7 +76,7 @@ class PenController(
 
     /** Emits an absolute report with flags derived from the tool, tip, and side button. */
     private fun tablet(s: StylusSample) {
-        val (x, y) = TabletMapping.map(s.x, s.y, area)
+        val (x, y) = TabletMapping.map(s.x, s.y, area, settings.viewport)
         val erasing = s.eraserTool || (s.sideButton && settings.sideButton == SideButtonAction.ERASER)
         var flags = PenReport.IN_RANGE
         if (s.touching) flags = flags or PenReport.TIP

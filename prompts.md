@@ -637,7 +637,7 @@ Display 1: 1920x1080 (primary)
 
 
 
-Layout Zoom in and out for pen'npad.
+
 
 Pen - haptics, the ink trail, and the trackpad surface view
 
@@ -663,6 +663,10 @@ Architect and optimization
 
 record non ob logic, edge cases, things we get it right thrg trial and error - Behav, charac
 Failed behaviour, Reason... how it would fails without that logic/ condition
+
+  - How it could go wrong, if it's not implemented this way
+
+
 
 
 injector, synthetic pen?
@@ -713,9 +717,20 @@ Human body reconstruct 3D and make it move
 
 - Trailing timing: default (current value) and a custom value (input field)
 
-- Make the pen canvas color customizable in the settings, four colors only - Grey, Blue (current color), 
+- Make the pen canvas color customizable in the settings, Five colors only - Grey, Blue (current color), Green, Orange, Red. Make the color contrast match the vibe and feel of this app 
 
+- Layout Zoom in and out for pen canvas 
+### Modification
+- Pen trailing - I don't want it as a trailing disappearing feature, all the annotation stays still untill the specific timeout period hits (user configurable); until then nothing disappears
+
+- Pen annotation clear button on the side
+
+### Pen Canvas Layout
+- Pen canvas covers every pixel of the canvas (Mobile display) to the systems screen, with that user can't able to annotate or draw anything perfectly. so in order to achieve good result, we are introducing Pen Canvas Layout configuration mode
+- Layout Zoom in and out for pen canvas, when the user enters into the Pen Canvas Layout configuration, it shows the canvas as a grid and then user can zoom in/out OR pan to target specific area of the screen. If anymore enhancements or things needs to be added up, ask
 
 ## Settings panel
 
-- Make the setting panel as an entire separate window
+- Make the setting panel as an entire separate window, which is right now bottom to up scroll
+
+

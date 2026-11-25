@@ -3,6 +3,7 @@ package dev.padlink.settings
 
 import android.content.Context
 import android.content.SharedPreferences
+import dev.padlink.input.PenViewport
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -51,6 +52,15 @@ class SettingsStore(context: Context) {
                 areaPercent = prefs.getInt(KEY_PEN_AREA, 100).coerceIn(50, 100),
                 pressure = PressureCurve.fromKey(prefs.getString(KEY_PEN_PRESSURE, null)),
                 sideButton = SideButtonAction.fromKey(prefs.getString(KEY_PEN_SIDE_BUTTON, null)),
+                inkTimeoutMode = InkTimeoutMode.fromKey(prefs.getString(KEY_PEN_INK_TIMEOUT, null)),
+                inkTimeoutCustomS = prefs.getInt(KEY_PEN_INK_TIMEOUT_S, PenSettings.DEFAULT_INK_TIMEOUT_S)
+                    .coerceIn(PenSettings.INK_TIMEOUT_RANGE_S),
+                canvasColor = PenCanvasColor.fromKey(prefs.getString(KEY_PEN_CANVAS_COLOR, null)),
+                viewport = PenViewport(
+                    prefs.getFloat(KEY_PEN_VIEW_ZOOM, PenViewport.FULL.zoom),
+                    prefs.getFloat(KEY_PEN_VIEW_X, PenViewport.FULL.cx),
+                    prefs.getFloat(KEY_PEN_VIEW_Y, PenViewport.FULL.cy),
+                ).clamped(),
             ),
             connection = ConnectionSettings(
                 transport = TransportKind.fromKey(prefs.getString(KEY_TRANSPORT, null)),
@@ -72,6 +82,16 @@ class SettingsStore(context: Context) {
 
     /** Persists a string-set setting. */
     fun putStringSet(key: String, value: Set<String>) = prefs.edit().putStringSet(key, value).apply()
+
+    /** Persists the pen viewport (clamped) in a single edit. */
+    fun putViewport(viewport: PenViewport) {
+        val v = viewport.clamped()
+        prefs.edit()
+            .putFloat(KEY_PEN_VIEW_ZOOM, v.zoom)
+            .putFloat(KEY_PEN_VIEW_X, v.cx)
+            .putFloat(KEY_PEN_VIEW_Y, v.cy)
+            .apply()
+    }
 
     /** Selects the transport and, for Bluetooth, the target host address. */
     fun selectTransport(kind: TransportKind, btTarget: String? = null) {
@@ -109,6 +129,12 @@ class SettingsStore(context: Context) {
         const val KEY_PEN_AREA = "pen_area"
         const val KEY_PEN_PRESSURE = "pen_pressure"
         const val KEY_PEN_SIDE_BUTTON = "pen_side_button"
+        const val KEY_PEN_INK_TIMEOUT = "pen_ink_timeout"
+        const val KEY_PEN_INK_TIMEOUT_S = "pen_ink_timeout_s"
+        const val KEY_PEN_CANVAS_COLOR = "pen_canvas_color"
+        const val KEY_PEN_VIEW_ZOOM = "pen_view_zoom"
+        const val KEY_PEN_VIEW_X = "pen_view_x"
+        const val KEY_PEN_VIEW_Y = "pen_view_y"
         const val KEY_APPROVED_HELPERS = "approved_helpers"
         const val KEY_SAMSUNG_HINT_DISMISSED = "samsung_hint_dismissed"
     }

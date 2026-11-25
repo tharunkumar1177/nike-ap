@@ -27,6 +27,12 @@
     <!-- Trackpad -->
     <string name="trackpad_hint">Finger: trackpad · S Pen: tablet</string>
     <string name="pen_canvas_hint">Draw with the S Pen. Fingers still move the pointer.</string>
+    <string name="pen_layout">Adjust pen layout</string>
+    <string name="pen_clear_ink">Clear annotations</string>
+    <string name="pen_layout_done">Done</string>
+    <string name="pen_layout_reset">Reset to full screen</string>
+    <string name="pen_layout_zoom">%1$.1f×</string>
+    <string name="pen_layout_hint">Pinch to zoom, drag to move. The pen covers the part of the computer screen shown here.</string>
     <string name="scroll_up">Scroll up</string>
     <string name="scroll_down">Scroll down</string>
     <string name="button_left">Left</string>
@@ -84,6 +90,7 @@
     <string name="action_tether_settings">Hotspot and tethering</string>
     <string name="action_got_it">Got it</string>
     <string name="action_forget_helpers">Forget approved computers</string>
+    <string name="helpers_forgotten">Approved computers forgotten. Each one asks for approval again.</string>
 
     <!-- Samsung hint -->
     <string name="samsung_hint_title">Tips for Galaxy S Ultra</string>
@@ -95,17 +102,34 @@
     <string name="pairing_approve">Approve</string>
     <string name="pairing_deny">Deny</string>
 
-    <!-- Settings tabs -->
+    <!-- Settings page -->
+    <string name="settings_title">Settings</string>
+    <string name="navigate_back">Back</string>
     <string name="tab_mouse">Mouse</string>
     <string name="tab_pen">Pen</string>
     <string name="tab_connection">Connection</string>
     <string name="tab_display">Display</string>
+    <string name="group_pointer">Pointer</string>
+    <string name="group_layout">Layout</string>
+    <string name="group_annotations">Annotations</string>
+    <string name="group_s_pen">S Pen</string>
+    <string name="group_bluetooth">Bluetooth</string>
+    <string name="group_feedback">Screen and feedback</string>
+    <string name="slider_decrease">Decrease %1$s</string>
+    <string name="slider_increase">Increase %1$s</string>
+    <string name="slider_slow">Slow</string>
+    <string name="slider_fast">Fast</string>
+    <string name="slider_area_min" formatted="false">50%</string>
+    <string name="slider_area_max">Full screen</string>
+    <string name="value_percent">%1$d%%</string>
 
     <!-- Mouse settings -->
     <string name="setting_pointer_speed">Pointer speed</string>
     <string name="setting_scroll_speed">Scroll speed</string>
     <string name="setting_invert_scroll">Invert scroll</string>
+    <string name="invert_scroll_summary">Content follows your fingers, like a touchscreen.</string>
     <string name="setting_touch_click">Tap to click</string>
+    <string name="touch_click_summary">Tap with one finger to click, two to right-click, three to middle-click.</string>
     <string name="setting_scroll_bar">Scroll bar</string>
     <string name="setting_button_position">Mouse buttons</string>
     <string name="setting_visible_buttons">Visible buttons</string>
@@ -127,7 +151,7 @@
     <string name="aspect_3_2">3:2</string>
     <string name="aspect_21_9">21:9</string>
     <string name="aspect_stretch">Stretch</string>
-    <string name="setting_pen_area" formatted="false">Tablet area (%)</string>
+    <string name="setting_pen_area">Tablet area</string>
     <string name="setting_pen_pressure">Pressure</string>
     <string name="pressure_soft">Soft</string>
     <string name="pressure_normal">Normal</string>
@@ -135,6 +159,19 @@
     <string name="setting_pen_side_button">Side button</string>
     <string name="side_barrel">Barrel button</string>
     <string name="side_eraser">Eraser</string>
+    <string name="setting_ink_timeout">Annotation timeout</string>
+    <string name="ink_timeout_default">Default (%1$d s)</string>
+    <string name="ink_timeout_custom">Custom</string>
+    <string name="ink_timeout_help">Strokes stay on the canvas and clear together this long after the S Pen last lifts.</string>
+    <string name="ink_timeout_field">Clear after</string>
+    <string name="ink_timeout_unit">s</string>
+    <string name="ink_timeout_error">Enter %1$d to %2$d seconds</string>
+    <string name="setting_canvas_color">Canvas color</string>
+    <string name="canvas_color_grey">Grey</string>
+    <string name="canvas_color_blue">Blue</string>
+    <string name="canvas_color_green">Green</string>
+    <string name="canvas_color_orange">Orange</string>
+    <string name="canvas_color_red">Red</string>
 
     <!-- Connection settings -->
     <string name="setting_bt_mode">Bluetooth mode</string>
@@ -147,7 +184,9 @@
 
     <!-- Display settings -->
     <string name="setting_haptics">Touch vibrations</string>
+    <string name="haptics_summary">A short tick on every click and button press.</string>
     <string name="setting_keep_screen_on">Keep screen on</string>
+    <string name="keep_screen_on_summary">The screen stays awake while the trackpad is open.</string>
 
     <!-- Notification -->
     <string name="notification_channel">Connection</string>

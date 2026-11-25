@@ -10,7 +10,7 @@ Wireframes are high-fidelity, dp-accurate SVG drawings of what the Compose code 
 |---|---|
 | Brand and trackpad colors | `android/app/src/main/kotlin/dev/padlink/ui/theme/Theme.kt` (`PadColors`, `LightColors`) |
 | Every visible string | `android/app/src/main/res/values/strings.xml`, copied verbatim |
-| Layout | `MouseScreen.kt`, `TrackpadSurface.kt`, `PenCanvasScreen.kt`, `SettingsSheet.kt`, `ConnectionCards.kt` |
+| Layout | `MouseScreen.kt`, `TrackpadSurface.kt`, `PenCanvasScreen.kt`, `SettingsScreen.kt`, `ConnectionCards.kt` |
 | Component defaults | Compose Material 3 1.3.1 (Compose BOM `2024.12.01`) |
 
 The theme overrides only a few color roles. Every role it does not set falls back to the Material 3 baseline scheme, so the baseline values below are what the device really shows. When the code changes, redraw the affected wireframe; never draw intended UI that the code does not produce.
@@ -38,18 +38,18 @@ Draw the **light theme**. Dark theme is drawn only when a task asks for it, usin
 |---|---|---|---|
 | `surface` / `background` | `#F6F8FB` | theme | Screen background, top app bar, tab row container |
 | `onSurface` | `#1D1B20` | baseline | Primary text, status bar glyphs, dropdown arrow |
-| `onSurfaceVariant` | `#49454F` | baseline | Header subtitle, app bar action icons, unselected tabs, unselected chip labels, drag handle (40%) |
-| `primary` | `#00658F` | theme | Selected tab, tab indicator, slider active track and thumb, switch on track, outlined button label |
-| `onPrimary` | `#FFFFFF` | theme | Switch on thumb |
-| `primaryContainer` | `#CFE5FF` | theme | Connection guidance card |
-| `secondaryContainer` | `#E8DEF8` | baseline | Selected filter chip, slider inactive track, Samsung hint card |
-| `onSecondaryContainer` | `#1D192B` | baseline | Selected filter chip label |
-| `surfaceContainerLow` | `#F7F2FA` | baseline | Modal bottom sheet |
+| `onSurfaceVariant` | `#49454F` | baseline | Header subtitle, app bar action icons, unselected tabs, unselected chip labels, settings supporting text and slider end labels |
+| `primary` | `#00658F` | theme | Selected tab, tab indicator, settings group titles, slider track (active, and 18% inactive) and thumb, switch on track, outlined button label |
+| `onPrimary` | `#FFFFFF` | theme | Switch on thumb, slider default dot on the active track |
+| `primaryContainer` | `#CFE5FF` | theme | Connection guidance card, selected segment and chip, slider value pill |
+| `secondaryContainer` | `#E8DEF8` | baseline | Samsung hint card |
+| `surfaceContainerLow` | `#FFFFFF` | theme | Settings group cards, unselected segments, slider thumb ring |
+| `onPrimaryContainer` | `#001E2E` | theme | Selected segment and chip labels, slider value pill text |
 | `surfaceContainer` | `#F3EDF7` | baseline | Dropdown menu |
 | `surfaceContainerHighest` | `#E6E0E9` | baseline | Switch off track |
-| `outline` | `#79747E` | baseline | Switch off border and thumb, outlined button border |
-| `outlineVariant` | `#CAC4D0` | baseline | Dividers, unselected chip border |
-| `scrim` | `#000000` at 32% | baseline | Behind modal sheets and dialogs |
+| `outline` | `#79747E` | baseline | Switch off border and thumb, outlined button border, segmented row border |
+| `outlineVariant` | `#CAC4D0` | baseline | Dividers, tab row divider, settings hairlines (60%), unselected chip border |
+| `scrim` | `#000000` at 32% | baseline | Behind dialogs |
 | `PadColors.Trackpad` | `#004B70` | `PadColors` | Trackpad, scroll strip |
 | `PadColors.Button` | `#3A7CA5` | `PadColors` | Mouse buttons |
 | `PadColors.ButtonPressed` | `#2A6189` | `PadColors` | Pressed mouse button |
@@ -79,11 +79,11 @@ Baseline offset = `(lineHeight - 1.172 * size) / 2 + 0.928 * size` (Roboto ascen
 | Trackpad, scroll strip, mouse button | 18 |
 | Pen canvas status pill | 12 |
 | Card | 12 |
-| Modal bottom sheet (top corners only) | 28 |
-| Filter chip | 8 |
-| Outlined button, switch track, drag handle | fully rounded |
+| Settings group card | 20 |
+| Filter chip, slider value pill | 8 |
+| Outlined button, switch track, segmented row ends, slider track and thumb | fully rounded |
 
-No drop shadows. Material 3 1.3.1 sheets and cards here use tonal color, not shadow.
+No drop shadows. Material 3 1.3.1 cards here use tonal color, not shadow.
 
 ## Components
 
@@ -97,14 +97,16 @@ All sizes in dp.
 - **Mouse buttons**: 80 tall row, equal widths, 8 gap, radius 18, `Button` fill, `titleSmall` white label centered.
 - **Tablet frame** (pen canvas, tablet mode): the largest centered rectangle of the target aspect inside the trackpad, scaled by the tablet-area percentage. `Letterbox` outside it, 1 dp `OnTrackpad` 50% stroke centered on its edge, all clipped to the trackpad shape. Bluetooth and unknown hosts use 16:9.
 - **Ink trail**: `OnTrackpad` round-cap segments, width `1.5 + 4.5 * pressure`, opacity falling linearly to 0 over the oldest 700 ms of the stroke; predicted tail at 50%.
-- **Modal bottom sheet**: `surfaceContainerLow`, top radius 28, full width. Drag handle `32 x 4` in `onSurfaceVariant` at 40%, inside a 48 tall slot. Content gets the 24 dp bottom navigation inset.
-- **Tab row**: 48 tall, `surface` container, four equal fixed tabs, `titleSmall` labels (`primary` when selected, `onSurfaceVariant` otherwise), 2 dp `primary` indicator across the full selected tab, 1 dp `outlineVariant` divider at the bottom edge under the indicator.
-- **Settings content**: 20 dp horizontal and 12 dp vertical padding, 10 dp gap between items.
-- **Labeled slider**: label row (`bodyLarge` left, `bodyMedium` value right, top-aligned), then a 48 tall slider. Track 16 tall, fully rounded at the outer ends and 2 dp at the inner ends. Thumb `4 x 44`, radius 2, `primary`. 6 dp gap between the thumb and each track part. Active track `primary`, inactive `secondaryContainer`, 4 dp `primary` stop dot centered 8 dp from the inactive end. The thumb center travels from `x + 2` to `x + width - 2`.
-- **Switch row**: 48 tall, `bodyLarge` label, switch right-aligned. Track `52 x 32`. On: `primary` track, 24 dp `onPrimary` thumb centered 16 dp from the right. Off: `surfaceContainerHighest` track with 2 dp `outline` border, 16 dp `outline` thumb centered 16 dp from the left.
-- **Filter chip group**: `bodyLarge` label, 4 gap, then chips in a flow row (8 horizontal gap, rows stacked with no gap). Chip slot 48 tall with a 32 tall visible chip centered. Width = label width + 32. Unselected: transparent with 1 dp `outlineVariant` border, `onSurfaceVariant` label. Selected: `secondaryContainer` fill, no border, `onSecondaryContainer` label, no check icon. Label is `labelLarge`.
-- **Help text**: `bodySmall` `onSurface`, wrapped at the content width.
-- **Divider**: 1 dp `outlineVariant`, full content width.
+- **Settings app bar**: small top app bar, 64 tall below the status bar, `surface` fill. 24 dp `ArrowBack` in `onSurface` at `x 16`, centered on the bar; `titleLarge` title `Settings` at `x 56`.
+- **Tab row**: 48 tall directly under the app bar, `surface` container, four equal fixed tabs, `titleSmall` labels (`primary` when selected, `onSurfaceVariant` otherwise), 3 dp `primary` indicator as wide as the selected label (at least 24) with 3 dp rounded top corners, sitting on a 1 dp `outlineVariant` divider at the bottom edge.
+- **Settings content**: scrolls under the tab row; 16 dp padding on all sides, 20 dp between groups. Drawings that show all content grow the canvas instead of clipping.
+- **Settings group**: `labelLarge` `primary` title inset 16 from the card edge, 8 gap, then a `surfaceContainerLow` card, radius 20, full content width. Items inside have 16 dp horizontal and 14 dp vertical padding. Between items a 1 dp `outlineVariant` hairline at 60%, inset 16 on both sides.
+- **Item text**: `bodyLarge` `onSurface` title; optional `bodyMedium` `onSurfaceVariant` supporting text 2 dp below, wrapped at the available width.
+- **Slider item**: title row (24 tall) with the value pill right-aligned: `primaryContainer` fill, radius 8, 10 dp horizontal and 2 dp vertical padding, `labelLarge` `onPrimaryContainer` value. Then a 48 tall row: 48 dp minus button, the slider, 48 dp plus button (24 dp `Remove` and `Add` icons in `onSurface`, 38% when at the limit). Track 6 tall, fully rounded, inset 13 dp from each slider end; inactive `primary` at 18%, active `primary` from the start to the thumb. Thumb 26 dp circle: `primary` with a 4 dp `surfaceContainerLow` ring, grown to 120% while dragged. Speed sliders draw a 4 dp dot at the default value (`onPrimary` on the active part, `primary` on the inactive part). Then `bodySmall` `onSurfaceVariant` end labels aligned under the slider ends (48 dp in from the item text).
+- **Switch item**: item text left, switch right-aligned and vertically centered, 16 dp gap; the whole row toggles. Track `52 x 32`. On: `primary` track, 24 dp `onPrimary` thumb centered 16 dp from the right. Off: `surfaceContainerHighest` track with 2 dp `outline` border, 16 dp `outline` thumb centered 16 dp from the left.
+- **Segmented row** (single choice with up to three options, and every multi-choice set): item text, 12 gap, then a full-width row of equal segments, 40 tall, fully rounded outer ends, 1 dp `outline` border with 1 dp `outline` dividers between segments, no check icons. Selected: `primaryContainer` fill, `onPrimaryContainer` label. Unselected: `surfaceContainerLow` fill, `onSurface` label. Labels `labelLarge`, centered, one line.
+- **Filter chip group** (single choice with more than three options): item text, 12 gap, then chips in a flow row (8 horizontal gap, rows stacked with no gap). Chip slot 48 tall with a 32 tall visible chip centered. Width = label width + 32. Unselected: transparent with 1 dp `outlineVariant` border, `onSurfaceVariant` label. Selected: `primaryContainer` fill, no border, `onPrimaryContainer` label, no check icon. Label is `labelLarge`.
+- **Canvas color item**: title row with the selected color name right-aligned in `bodyMedium` `onSurfaceVariant`, 12 gap, then five 44 dp swatches spread edge to edge.
 - **Outlined button**: 48 tall slot, visible 40 tall, fully rounded, 1 dp `outline` border, 24 dp horizontal padding, `labelLarge` `primary` label.
 - **Card**: radius 12, 16 dp padding, 6 dp gaps, `titleSmall` semibold title and `bodyMedium` body; actions are right-aligned text buttons.
 - **Dropdown menu** (transport picker): anchored at the left of the subtitle row, directly below it. `surfaceContainer` fill, radius 4, 8 dp vertical padding, width of the widest item. Section label `labelMedium` (12 / 16, 500) with 16 dp horizontal and 8 dp vertical padding. Items 48 tall, 12 dp horizontal padding, `labelLarge` `onSurface` text; 24 dp leading and trailing icons in `onSurfaceVariant` with 12 dp gaps to the text. Full-width 1 dp `outlineVariant` divider between sections.
@@ -121,13 +123,13 @@ All sizes in dp.
 - Strings come verbatim from `strings.xml`. The only invented content is the sample computer name **`DESKTOP-PC`**, used wherever a target or host name appears.
 - Draw settings at their `SettingsStore` defaults unless the state name says otherwise.
 - **Connected** state: header status `connected`, no guidance card, empty progress slot.
-- **Settings full view**: the sheet is fully expanded to the bottom of the status bar (`y 24`); the scrim covers the status bar area and system glyphs stay on top. Content that is shorter than the sheet leaves sheet color below it.
+- **Settings page**: a separate full-screen window, drawn scrolled to the top. Content shorter than the screen leaves `surface` below it.
 
 ## SVG conventions
 
 - First line `<?xml version="1.0" encoding="UTF-8"?>`, second line a header comment: `<!-- assets/wireframes/<file>.svg: <screen and state>. -->`.
 - Root: `width`, `height`, and `viewBox` equal to the canvas size; set `font-family` on the root.
-- Group each region in a `<g id="...">` named after the composable or region (`status-bar`, `top-app-bar`, `trackpad`, `scroll-strip`, `mouse-buttons`, `sheet`, `tab-row`, `content`, `nav-bar`).
+- Group each region in a `<g id="...">` named after the composable or region (`status-bar`, `top-app-bar`, `trackpad`, `scroll-strip`, `mouse-buttons`, `tab-row`, `content`, `nav-bar`).
 - Use `xml:space="preserve"` on text with significant double spaces.
 - No raster images, filters, external references, or annotation callouts on the canvas. Explanations belong in the blueprint, not the drawing.
 - Draw in paint order: background, surfaces, content, overlays (scrim, sheet, dialog), system bars.
@@ -141,7 +143,7 @@ All sizes in dp.
 | `main-connected.svg` | Mouse screen, connected over any transport |
 | `main-transport-picker.svg` | Mouse screen with the transport picker open, Wi-Fi (Phone hotspot) selected |
 | `pen-canvas-drawing.svg` | Pen canvas (landscape) in tablet mode with an ink trail |
-| `settings-mouse.svg` | Settings sheet, Mouse tab, full view |
-| `settings-pen.svg` | Settings sheet, Pen tab, full view |
-| `settings-connection.svg` | Settings sheet, Connection tab, full view |
-| `settings-display.svg` | Settings sheet, Display tab, full view |
+| `settings-mouse.svg` | Settings page, Mouse tab, all content shown |
+| `settings-pen.svg` | Settings page, Pen tab, all content shown |
+| `settings-connection.svg` | Settings page, Connection tab |
+| `settings-display.svg` | Settings page, Display tab |

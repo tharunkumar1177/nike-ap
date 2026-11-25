@@ -1,6 +1,8 @@
 // Settings.kt: typed settings model for the trackpad, pen, and connection (keys defined in architecture.md).
 package dev.padlink.settings
 
+import dev.padlink.input.PenViewport
+
 /** Mouse buttons that can be shown on the Mouse screen, with their persisted set values. */
 enum class MouseButtonId(val key: String, val mask: Int) {
     LEFT("left", 0x01),
@@ -87,6 +89,31 @@ enum class SideButtonAction(val key: String) {
     }
 }
 
+/** Whether annotations clear after the default or a user-chosen idle time. */
+enum class InkTimeoutMode(val key: String) {
+    DEFAULT("default"),
+    CUSTOM("custom");
+
+    companion object {
+        /** Parses a persisted key, falling back to the default timeout. */
+        fun fromKey(key: String?): InkTimeoutMode = entries.firstOrNull { it.key == key } ?: DEFAULT
+    }
+}
+
+/** Pen canvas color theme. */
+enum class PenCanvasColor(val key: String) {
+    GREY("grey"),
+    BLUE("blue"),
+    GREEN("green"),
+    ORANGE("orange"),
+    RED("red");
+
+    companion object {
+        /** Parses a persisted key, falling back to blue. */
+        fun fromKey(key: String?): PenCanvasColor = entries.firstOrNull { it.key == key } ?: BLUE
+    }
+}
+
 /** Trackpad and display settings inherited from the original app. */
 data class MouseSettings(
     val pointerSpeed: Int = 50,
@@ -109,7 +136,23 @@ data class PenSettings(
     val areaPercent: Int = 100,
     val pressure: PressureCurve = PressureCurve.NORMAL,
     val sideButton: SideButtonAction = SideButtonAction.BARREL,
-)
+    val inkTimeoutMode: InkTimeoutMode = InkTimeoutMode.DEFAULT,
+    val inkTimeoutCustomS: Int = DEFAULT_INK_TIMEOUT_S,
+    val canvasColor: PenCanvasColor = PenCanvasColor.BLUE,
+    val viewport: PenViewport = PenViewport.FULL,
+) {
+    /** Idle time after the pen lifts before all annotations clear, in milliseconds. */
+    val inkTimeoutMs: Long
+        get() = 1000L * if (inkTimeoutMode == InkTimeoutMode.CUSTOM) inkTimeoutCustomS else DEFAULT_INK_TIMEOUT_S
+
+    companion object {
+        /** Default annotation idle timeout in seconds. */
+        const val DEFAULT_INK_TIMEOUT_S = 3
+
+        /** Accepted custom annotation idle timeouts in seconds. */
+        val INK_TIMEOUT_RANGE_S = 1..60
+    }
+}
 
 /** Transport choice and Bluetooth target. */
 data class ConnectionSettings(
