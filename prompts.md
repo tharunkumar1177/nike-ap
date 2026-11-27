@@ -734,3 +734,11 @@ Human body reconstruct 3D and make it move
 - Make the setting panel as an entire separate window, which is right now bottom to up scroll
 
 
+
+
+
+
+
+I made it "ASCII-only" rather than "save as UTF-8" because agents can't always control what encoding their tools write. A file with only ASCII bytes is valid UTF-8 whatever the tool does, and entities still display the right symbol.
+
+

@@ -23,3 +23,4 @@
 - Manage context with the `blueprints` skill.
 - Never use GitHub Actions run IDs as verification status in blueprints.
 - Store diagrams in `assets/diagrams/` and wireframes in `assets/wireframes/`.
+- Keep SVG files ASCII-only. Write non-ASCII characters as numeric entities (`&#215;` for `×`), because a byte that isn't valid UTF-8 stops the file from rendering.
